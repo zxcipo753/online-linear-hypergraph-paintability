@@ -1,0 +1,675 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=1.12in,right=1.12in,top=.94in,bottom=.98in,footskip=.43in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,lmodern,tikz}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Online vertex paintability of linear and uniform hypergraphs: guarded coupon strategies, nibble stage bounds, and hard-core barriers},
+ pdfauthor={Qian Peng and Peiwei Wu},pdfsubject={Combinatorics},
+ pdfkeywords={hypergraph coloring, online list coloring, correspondence coloring, Shearer region, random greedy independent sets, 05C15, 05C65, 05D40},pdflang={en}}
+\raggedbottom
+\setlength{\emergencystretch}{1em}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{corollary}[lemma]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\pnt}{\chi_{\mathrm P}}
+\newcommand{\dpp}{\chi_{\mathrm{DPP}}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\Sh}{\mathcal S}
+\newcommand{\Bin}{\operatorname{Bin}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\doi}[2]{\href{https://doi.org/#1}{#2}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begingroup\centering
+  {\LARGE\@title\par}\vspace{.7em}
+  {\large\begin{tabular}[t]{c}\@author\end{tabular}\par}\vspace{.45em}
+  {\normalsize\@date\par}\endgroup\medskip}
+\makeatother
+\title{Online vertex paintability of linear and uniform hypergraphs:\\[.12em]
+  \large guarded coupon strategies, nibble stage bounds, and hard-core barriers}
+\author{Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.
+  ORCID \href{https://orcid.org/0009-0009-2486-2485}{0009-0009-2486-2485}.}
+  \and Peiwei Wu\thanks{ORCID \href{https://orcid.org/0009-0008-3096-1669}{0009-0008-3096-1669}.}}
+\date{December 10, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a linear \((s+1)\)-uniform hypergraph of maximum degree \(d\) with a vertex set meeting each edge exactly once, we prove that \((1+o(1))(sd/\ln d)^{1/s}\) tokens suffice for online correspondence painting, uniformly in the order of the hypergraph. This includes all linear partite systems of the given uniformity. An exact coupon-collection identity for adaptive offers drives the proof. A guarded version permits exceptional edges on both sides of the partition, including in connected systems without an exact transversal. The logarithmic bound for arbitrary linear hypergraphs remains open for \(s\ge2\). Without a codegree restriction we obtain an online bound of order \(d^{1/s}\). We also determine the order of the token cost of a single hard-core draw with a degree-based risk, and the number of parallel stages needed to reach the logarithmic density on the regular hypertree. High-girth examples give a chromatic lower bound with leading coefficient \((s/(s+1))^{1/s}\).
+\end{abstract}
+\smallskip
+\noindent{\small\textit{MSC 2020.} 05C15, 05C65, 05D40.}
+
+\section{Introduction}
+
+When a vertex is offered its last color, Painter must decide immediately whether to use it. If all other vertices of an edge have taken the same color on this turn, that choice has already been lost. For ordinary coloring, Frieze and Mubayi~\cite{FM} proved that a linear \(r\)-uniform hypergraph of maximum degree \(d\) has chromatic number \(O_r((d/\ln d)^{1/(r-1)})\). Can Painter attain this bound when the future offers are unknown? For general linear hypergraphs of fixed uniformity \(r\ge3\) the question remains open, even with Berge triangles excluded. We prove the bound when each edge has a distinguished vertex in a common part of the vertex set, and when this property holds with controlled exceptions.
+
+\subsection{The game and its parameters}
+All hypergraphs in the painting game are finite. A set is independent if it contains no entire edge. An \(r\)-uniform hypergraph has \(r=s+1\) vertices in every edge. Its degree at \(v\) counts the edges containing \(v\). Linearity means that distinct edges meet in at most one vertex. A Berge cycle of length \(\ell\ge2\) consists of distinct vertices \(v_1,\ldots,v_\ell\) and distinct edges \(e_1,\ldots,e_\ell\) with \(v_i,v_{i+1}\in e_i\), cyclically. Its length is half the length of the corresponding cycle in the bipartite incidence graph. The Berge girth is the least such length, or infinity for an incidence forest. A transversal is \emph{exact} if it meets every edge in exactly one vertex.
+
+In ordinary \(k\)-painting each vertex starts blank with \(k\) tokens. In each turn Lister offers a fresh color to a nonempty set of blank vertices, spending one token at each. Painter permanently colors an independent subset of the offer. A blank vertex with no tokens loses the game for Painter. The least winning budget is \(\pnt(\HH)\).
+
+In the \emph{batched correspondence game}, a blank vertex \(i\) with budget \(h_i\) receives \(g_i\) distinct local tokens, \(0\le g_i\le h_i\), with some \(g_i>0\). For each edge, Lister specifies a matching of forbidden tuples in the product of its current token sets. Two tuples in this matching differ at every coordinate. Painter may choose one offered token per vertex, permanently painting those vertices, subject to avoiding every forbidden tuple. All \(g_i\) tokens are spent at each vertex that stays blank. Constraints compare choices made on the same turn. A future turn has fresh tokens and fresh matchings. Denote the least winning budget by \(\dpp(\HH)\). This combines the batched graph game of Kim, Kostochka, Li and Zhu~\cite{KKLZ} with matching constraints on hyperedges as in offline correspondence coloring~\cite{BK}. Taking unit offers and forbidding the unique tuple on every fully offered edge gives \(\pnt\le\dpp\). Arbitrary order allows any number of vertices and any adaptive sequence of legal offers. Painter sees the whole current offer before replying. All logarithms are natural, and asymptotics in \(d\) keep \(s\) fixed.
+
+\subsection{Coloring bounds}
+\begin{theorem}[Unrestricted codegrees]\label{thm:universal}
+For every \(r=s+1\ge2\) and every \(r\)-uniform hypergraph \(\HH\) of maximum degree at most \(d\ge1\),
+\[
+ \pnt(\HH)\le\dpp(\HH)\le \left\lceil [4(r(d-1)+1)]^{1/s}\right\rceil .
+\]
+\end{theorem}
+
+\begin{theorem}[An exact transversal]\label{thm:trans}
+Let \(\HH\) be a linear \((s+1)\)-uniform hypergraph of maximum degree at most \(d\), with an exact transversal \(B\). For fixed \(s\ge1\),
+\[
+ \pnt(\HH)\le\dpp(\HH)\le (1+o(1))\left(\frac{s d}{\ln d}\right)^{1/s}.
+\]
+In particular this holds for every linear \(r\)-partite \(r\)-graph. Berge triangles are allowed.
+\end{theorem}
+
+Write \(A=V(\HH)\setminus B\). If \(B\) is exact, all obstructions at \(v\in B\) come from disjoint sets \(e\setminus\{v\}\) in \(A\), which we call its \emph{petals}. An edge wholly in \(A\) can instead be guarded at its last vertex in a fixed order. For each edge containing at least two vertices of \(B\), designate one pair in \(B\). Let \(J_B\) be the graph of designated pairs. A second order, on \(B\), determines which endpoint checks each pair.
+
+For integers \(n\ge0\), \(b\ge1\), \(q\ge0\), let \(P_s(n,b,q)\) be the probability that at most \(q\) of \(b\) labels are missing after \(n\) independent trials. In each trial each label has probability \(b^{-s}\), with probability \(1-b^{1-s}\) assigned to a null outcome.
+
+\begin{theorem}[Guarded vertex painting]\label{thm:guard}
+Let \(s\ge2\), and let \(\HH\) be a linear \((s+1)\)-uniform hypergraph of maximum degree at most \(d\ge1\). Suppose \(V(\HH)=A\sqcup B\) is partitioned and ordered as above. Suppose each vertex of \(A\) is last in at most \(q_A\) all-\(A\) edges, and each vertex of \(B\) has at most \(q_B\) earlier neighbors in \(J_B\). If
+\begin{equation}\label{eq:guardcond}
+             4(sd^2+1)P_s(d,b,q_B)<1 ,
+\end{equation}
+then \(\pnt(\HH)\le b+q_A\). In particular, if \(0<\varepsilon\le1/s\),
+\(q_A\le C_A(d/\ln d)^{1/s}\), and \(q_B\le d^{1/s-\varepsilon}\), then
+\(\pnt(\HH)=O_{s,\varepsilon,C_A}((d/\ln d)^{1/s})\).
+\end{theorem}
+
+Section~\ref{sec:guards} gives a connected triple system of Berge girth at least four with no exact transversal. It also proves the batched matching version of Theorem~\ref{thm:guard} by charging individual forbidden tokens to exceptional edges. The main difficulty already occurs at a single center with no exceptions. With \(b\) tokens at each site, a synchronous offer lets a petal block a specified label with probability \(b^{-s}\). An adaptive Lister may first reveal misses at some sites, then choose which tokens to offer or match at the others. Lemma~\ref{lem:coupon} shows that even after such interleaving the extremal probability is precisely \(P_s\). Its proof counts terminal paths by placing their firing choices in a tensor product.
+
+\subsection{Related bounds and the scope of the obstructions}
+For triangle-free hypergraphs, Cooper and Mubayi~\cite{CMlist} proved an offline list bound for rank three, and Li and Postle~\cite{LP} obtained the bounded-rank result with the degree of each edge size as a separate parameter. Cooper and Mubayi~\cite{CMsparse} also proved chromatic bounds under codegree restrictions and, for triples, local triangle bounds. For Berge girth at least five, Dhawan, Methuku and Vo~\cite{DMV} obtain the upper coefficient \(s^{1/s}\) for list coloring. Yu and Zhang~\cite{YZ} obtain the same leading coefficient for correspondence coloring via a color-degree criterion. These results use lists or covers specified in advance.
+
+The nearest offline comparison for Theorem~\ref{thm:trans} is Dhawan's list theorem for \(r\)-partite \(r\)-graphs~\cite{Dhawan}. It gives the same leading upper coefficient and permits arbitrary codegrees. We require linearity to identify the independent sites at each center, but only one exact part is needed. In the ordinary online game, Schauz~\cite{Schauz} proved orientation-based bounds for \(r\)-partite \(r\)-graphs. For example, orienting each edge to one vertex gives budgets one larger than its assigned incidence count. In regular examples these counts average \(d/r\). Duraj, Gutowski and Kozik~\cite{DGK} studied chip games and complete bipartite paintability. Their application to online two-coloring of uniform hypergraphs concerns vertices presented successively. Here the underlying hypergraph is known, and Lister controls the offers. To our knowledge Theorems~\ref{thm:trans} and~\ref{thm:guard} give the first arbitrary-order logarithmic degree bounds of this form for vertex and batched correspondence painting on these linear hypergraph classes of rank at least three.
+
+The remaining results quantify the obstructions to extending the argument. Theorem~\ref{thm:barrier} gives necessary token costs for vertex risks that retain only a degree and a remaining budget. Its sharp hard-core bound is larger even than the edge-based bound of Theorem~\ref{thm:universal}. Theorem~\ref{thm:stages} shows that a specified parallel independent-set procedure needs order \(\ln d\) stages to reach density of order \((\ln d/d)^{1/s}\) on a regular hypertree. Serial random-priority greedy provides a comparison, previously studied on high-girth regular hypergraphs by Nie and Verstra\"ete~\cite{NV}. A constraint on a sampling rule or on its risk certificate is logically different from a lower bound on Painter. A first-moment construction in Theorem~\ref{thm:lower} supplies the latter via the ordinary chromatic number.
+
+\section{Preserving the Shearer region}\label{sec:shearer}
+
+A risk is a nonnegative number attached to a possible loss. We will arrange that an actual loss has risk at least one. Small marginal risks alone would require a bound on the number of vertices. Instead an auxiliary graph \(H\) records which risks can depend on the same decisions. For \(S\subseteq V(H)\) set
+\[
+ Q_S(x)=\sum_{\substack{I\subseteq S\\ I\ {\rm independent\ in}\ H}}
+                   (-1)^{|I|}\prod_{i\in I}x_i,\qquad Q_\varnothing=1.
+\]
+Write \(x\in\Sh_H\) if \(x\ge0\) and \(Q_S(x)>0\) for every \(S\).
+The polynomial describes the sharp local lemma region of Shearer~\cite{Shearer,SS}. Harvey, Srivastava and Vondr\'ak~\cite{HSV} study its computation. We give the one-move transfer used also in~\cite{PW} and the clique form needed for adaptive decisions within a turn.
+
+For \(i\in S\), split independent sets according to whether they contain \(i\). With \(N[i]\) the closed neighborhood in \(H\),
+\begin{equation}\label{eq:deletion}
+ Q_S=Q_{S-i}-x_iQ_{S\setminus N[i]}.
+\end{equation}
+Decreasing one coordinate of a feasible vector increases or preserves every polynomial containing it, by~\eqref{eq:deletion}, and leaves the others fixed. Thus feasibility is downward closed. Each singleton requires \(x_i<1\).
+
+\begin{lemma}[Ratios and a clique]\label{lem:clique}
+For feasible coordinates and \(i\in S\subseteq S'\), the ratio
+\(Q_S/Q_{S-i}\) belongs to \((0,1]\) and is at least \(Q_{S'}/Q_{S'-i}\).
+Let \(C\) be a clique and fix feasible coordinates on \(T=V(H)\setminus C\).
+A nonnegative replacement vector \(y_C\) is feasible on the whole graph exactly when
+\begin{equation}\label{eq:clique}
+             \sum_{i\in C}y_i\,\frac{Q_{T\setminus N[i]}}{Q_T}<1 .
+\end{equation}
+In particular, if only a clique changes in a random update and its coordinate means are dominated by their old feasible values, some outcome preserves feasibility.
+\end{lemma}
+\begin{proof}
+Positivity and the upper bound one follow from~\eqref{eq:deletion}. For monotonicity use induction on \(|S'|\), the case \(|S'|=1\) being immediate. In
+\[
+  \frac{Q_S}{Q_{S-i}}=1-x_i\frac{Q_{S\setminus N[i]}}{Q_{S-i}},
+\]
+write the last quotient as a product of inverse one-vertex ratios by adding the neighbors of \(i\) in \(S-i\), one at a time, to \(S\setminus N[i]\). For \(S'\), first add the same neighbors in the same order and then the extra neighbors. The starting set contains the old starting set, and all intermediate sets omit \(i\). Induction increases each common inverse ratio, and each extra factor is at least one. This proves the asserted direction of monotonicity.
+
+An independent set meets \(C\) at most once. On \(S\subseteq T\) and \(C'\subseteq C\), its expansion is
+\[
+  Q_{S\cup C'}(y)=Q_S-\sum_{i\in C'}y_iQ_{S\setminus N[i]}.
+\]
+For each \(i\) the coefficient \(Q_{S\setminus N[i]}/Q_S\) is at most the coefficient for \(T\), by the same product comparison, now adding the neighbors in \(S\) and then in \(T\). Thus the full-set inequality implies every induced inequality, and it is itself necessary. Its left side is linear in the new coordinates. Its expectation is strictly less than one under the stated mean bounds, so it is less than one with positive probability.
+\end{proof}
+
+\begin{lemma}[A conditional one-move transfer]\label{lem:transfer}
+Suppose \(x\in\Sh_H\). For a random nonnegative vector \(Y\), we have \(\PP(Y\in\Sh_H)>0\) if, for every \(i\),
+\begin{equation}\label{eq:cond}
+ \E[Y_i\mid \sigma(Y_j:j\notin N[i])]\le x_i \quad\text{almost surely}.
+\end{equation}
+A sufficient initial condition is \(\max_i x_i\le [4(\Delta(H)+1)]^{-1}\).
+\end{lemma}
+\begin{proof}
+Define \(F_S(y)=Q_S(y)\) if the restriction to \(S\) is feasible, and \(F_S(y)=0\) otherwise. Write \([a]_+=\max(0,a)\). Then
+\begin{equation}\label{eq:clip}
+ F_S(y)=[F_{S-i}(y)-y_iF_{S\setminus N[i]}(y)]_+ .
+\end{equation}
+If \(S-i\) is infeasible, both sides are zero. Otherwise Lemma~\ref{lem:clique} with clique \(\{i\}\) says that adding \(i\) is permissible precisely when the affine polynomial in~\eqref{eq:deletion} is positive. Its zero gives the correct value also at the boundary. In particular \(0\le F_S\le1\), by induction.
+
+Put \(L_S=\E F_S(Y)\). Since \(F_{S\setminus N[i]}(Y)\) is measurable outside \(N[i]\), equations~\eqref{eq:cond} and~\eqref{eq:clip} give
+\(L_S\ge L_{S-i}-x_i L_{S\setminus N[i]}\).
+Starting with \(L_\varnothing=1\), we prove
+\[
+ \frac{L_S}{L_{S-i}}\ge\frac{Q_S(x)}{Q_{S-i}(x)}>0 .
+\]
+All smaller-set denominators are positive by induction. Multiplying the inductive ratios along a chain from \(S\setminus N[i]\) to \(S-i\) gives
+\(L_{S\setminus N[i]}/L_{S-i}\le Q_{S\setminus N[i]}(x)/Q_{S-i}(x)\).
+The claimed ratio now follows from deletion. In particular \(L_{V(H)}>0\), proving the transfer.
+
+For initialization let \(\Delta=\Delta(H)\) and \(a=1/[2(\Delta+1)]\).
+Inductively suppose all smaller deletion ratios are at least \(1-a\). At most \(\Delta\) neighbors must be added in the ratio in~\eqref{eq:deletion}, so
+\(Q_S/Q_{S-i}\ge1-x_i(1-a)^{-\Delta}\ge1-a\).
+Here \((1-a)^\Delta\ge1-\Delta a\ge1/2\). This starts at the empty set and proves strict positivity throughout.
+\end{proof}
+
+If obligations have nonempty ground supports and two are joined when their supports intersect, there is also a weighted initialization. For some \(z>1\) it suffices that
+\begin{equation}\label{eq:support}
+                 \sum_{C\ni u}x_C z^{|C|}\le z-1
+                 \qquad\text{at every ground site }u.
+\end{equation}
+Indeed fix an arbitrary subfamily, and let \(Q(U)\) be its polynomial on supports contained in \(U\). Deleting \(u\in U\) gives \(Q(U)=Q(U-u)-\sum_{u\in C\subseteq U} x_C Q(U\setminus C)\), since the supports through \(u\) form a clique. If the smaller site-deletion ratios are at least \(1/z\), then \(Q(U\setminus C)/Q(U-u)\le z^{|C|-1}\). Equation~\eqref{eq:support} gives \(Q(U)/Q(U-u)\ge1-(z-1)/z=1/z\). Induction from \(Q(\varnothing)=1\) proves feasibility for every subfamily.
+
+In painting applications the provisionally sampled reply has finite support. Fixing one preserving reply, with a deterministic tie rule, is legitimate even when the next offer is chosen from the entire past. Provisional risks may dominate the actual next risks by downward closure. A risk of one would violate singleton positivity. A nonempty turn spends at least one of the original \(k|V|\) tokens, so maintaining these conditions gives a winning strategy.
+
+\section{Edge risks and the adaptive coupon game}\label{sec:coupon}
+
+\subsection{One risk for each edge}
+\begin{proof}[Proof of Theorem~\ref{thm:universal}]
+At every blank vertex \(i\), independently propose each of the \(g_i\) current tokens with probability \(1/h_i\), and defer with probability \((h_i-g_i)/h_i\). Only a proposal is possible when \(g_i=h_i\). An edge containing a previously painted vertex has risk zero forever. Give each remaining edge \(e\) risk
+\[
+                   x_e=\frac{\min_{i\in e}h_i}{\prod_{i\in e}h_i}.
+\]
+Let \(Y_e=1\) if the proposals complete a forbidden tuple on \(e\), and let it be zero for all other outcomes with a proposal on \(e\). If everyone there defers, take the same formula with remaining budgets. There are \(m_e\) forbidden tuples, each of probability \(1/\prod_{i\in e}h_i\). When all residual budgets are positive their product cancels the probability of all deferrals. Otherwise the all-defer event has probability zero. In both cases
+\begin{equation}\label{eq:edge}
+ \E Y_e
+  =\frac{m_e+\min_{i\in e}(h_i-g_i)}{\prod_{i\in e}h_i}
+  \le \frac{\min_{i\in e}h_i}{\prod_{i\in e}h_i}.
+\end{equation}
+Indeed \(m_e\le g_i\) for each \(i\). Equality can hold, for example with equal budgets, equal offers, and a full matching.
+
+The obligation graph joins intersecting edges. It has degree at most \(r(d-1)\), regardless of their codegrees. The entire family of risks at edges disjoint from \(e\) uses proposal coordinates disjoint from those for \(e\), so~\eqref{eq:edge} implies~\eqref{eq:cond}. Initially \(x_e=k^{-s}\). The stated ceiling initializes Lemma~\ref{lem:transfer}. A feasible outcome avoids every forbidden tuple and paints any vertex spending its last token, including an isolated vertex. Thus its proposals give the required reply. An edgeless nonempty hypergraph needs only one token.
+\end{proof}
+
+There is a sequential form of the same edge risk which explains when a guard can inspect earlier choices. Consider an obligation that several disjoint blocks of sites must each fire together, possibly on different turns. Each living site has a virtual budget \(h_i\) and fires on a query with probability \(1/h_i\). A guard may skip any site using earlier answers. In each turn visit sites in order of increasing \emph{start-of-turn} budget, including unoffered sites as skips. A completed block has value one and a broken block value zero. A fresh block has value \(\min_i h_i/\prod_i h_i\).
+
+\begin{lemma}[Sequential block risk]\label{lem:blocks}
+The product of these values for an obligation admits intermediate risks with nonincreasing conditional expectation at each query. For several obligations, the intersection graph of their supports permits a preserving choice at every query.
+\end{lemma}
+\begin{proof}
+Consider the first site of a fresh block, of budget \(m=\min_i h_i\), and let \(K=\prod_i h_i\). On a hit, only further hits can complete this block now. Give this branch value \(1/\prod_{\rm unvisited}h_i\). On a miss only further deferrals or skips can keep the block fresh. Give this branch the minimum divided by the product of the current budgets, using \(m-1\) at that first site. The probabilities of the two branches make their contributions \(1/K\) and \((m-1)/K\). If \(m=1\) there is no miss branch. A skip at the first site starts the all-defer branch with its old value.
+
+On the all-hit branch a skip or miss breaks the block, and a hit cancels its factor \(1/h_i\) in expectation. On the all-defer branch a hit breaks it. A miss changes the denominator by \((h_i-1)/h_i\), exactly its probability, and the numerator can only fall. A skip preserves the value. This gives the stated statuses and values at the turn boundary, including an all-skip turn. Only one block per obligation can change at a site, so multiplication preserves the conditional inequality. All changed obligations contain that site, and Lemma~\ref{lem:clique} applies. To see the role of the order, consider budgets \(1,2\). Then querying the second site first and querying the first only after a hit gives value one on both branches, from initial value \(1/2\).
+\end{proof}
+
+\subsection{Counting adaptive losses}
+Take \(n\) disjoint petals of \(s\) sites. Each site has an independent uniform firing index in \(\{1,\ldots,b\}\). It fires on the query with that index and then retires. An adversary chooses a living site and puts a symbol on the query, using the previous answers. A symbol is either dry or one of the \(b\) labels. Each label may be used at most once per site along a path. A petal witnesses \(j\) if all its sites fire with label \(j\). In particular, allowing the adversary to interleave sites also allows all decisions consistent with a previously fixed batch.
+
+An adaptive choice of symbols need not give the same dictionary of firing indices and labels on different paths. The following argument uses a separate vector space for each site. A hit retains a line of that space and a miss removes it by a quotient. This makes paths comparable even when their later questions differ.
+
+\begin{lemma}[Adaptive coupon identity]\label{lem:coupon}
+The maximum probability of witnessing at least \(b-q\) distinct labels is \(P_s(n,b,q)\). Synchronous offers of the labels in order attain the maximum.
+\end{lemma}
+\begin{proof}
+Complete any stopped experiment by dry queries until all sites fire. It suffices to consider a deterministic decision tree, since an adversary's private randomness gives a mixture of trees. For each of the \(N=sn\) sites take a separate real vector space of dimension \(b\), with basis \(e_1,\ldots,e_b\). At that site preallocate \(b\) further vectors so that any at most \(b\) distinct vectors in the combined list are independent. Starting with the basis, each new vector need only avoid the finitely many spans of at most \(b-1\) earlier vectors. The union of finitely many proper real subspaces lies in the zero set of a nonzero polynomial, obtained by multiplying one nonzero linear form vanishing on each subspace. Use \(e_j\) for label \(j\) and a distinct extra vector for each successive dry query.
+
+Fix one tensor factor per site in a fixed order. At every terminal path take the elementary tensor of its firing vectors. The \(b^N\) possible tuples of firing indices are equiprobable. Distinct tuples give distinct paths since a path records the index of every hit. We claim that their terminal tensors are linearly independent. At an internal node, quotient each living factor by the span of its previous misses. For a site that has fired retain the line of its firing vector modulo the misses preceding its hit. In these spaces the claim holds at every node by backward induction. At a terminal node each line is nonzero since at most \(b\) distinct queries were made there, so the one terminal tensor is nonzero. At a query node write \(u\ne0\) for the new vector in its quotient. Projection of this factor modulo \(u\) kills the hit subtree. It sends the miss subtree to exactly its terminal tensors in the child quotient. Any linear relation therefore has zero coefficients on that subtree by induction. The tensors from the hit subtree are independent in the line of \(u\) tensored with the other factors, and the inclusion of that space is injective (extend \(u\) to a basis). Thus their coefficients also vanish. If only a hit is possible, the inclusion alone suffices. This proves the claim back to the original tensor product.
+
+On a path witnessing label \(j\), an entire petal has tensor factor \(e_j^{\otimes s}\). Expand the other factors in their original bases. Every resulting basis word has the same witness for \(j\), simultaneously for all witnessed labels. Hence all successful path tensors belong to the span of the basis words with at least \(b-q\) distinct constant petal labels. Independence bounds their number by the dimension of this space. Divide by \(b^N\). In a uniform basis word, a petal is constantly \(j\) with probability \(b^{-s}\), independently from petal to petal. The resulting ratio is \(P_s(n,b,q)\).
+
+Conversely query every living site with label \(j\) at step \(j\), for \(1\le j\le b\). A petal witnesses a label exactly when all its private indices equal that label. This realizes the independent trials, proving equality, also for \(n=0\).
+\end{proof}
+
+For full coverage we need a usable upper bound. Inclusion--exclusion and a negative dependence inequality give
+\begin{align}
+ P_s(n,b,0)
+   &=\sum_{j=0}^{b}(-1)^j\binom bj(1-j/b^s)^n, \label{eq:couponexact}\\
+ P_s(n,b,0)
+   &\le [1-(1-b^{-s})^n]^b
+    \le \exp\{-b(1-b^{-s})^n\}. \label{eq:couponbound}
+\end{align}
+For the first identity choose \(j\) labels to miss, with the empty-trial convention \(0^0=1\). To prove the first inequality in~\eqref{eq:couponbound}, condition a specified label \(j\) to be absent. Independently reroute every occurrence of \(j\) according to the single-trial law conditioned to avoid \(j\). The resulting trials have the required conditional law and all other previously occupied labels stay occupied. Thus if \(E\) is the joint occupancy of some other labels, \(\PP(E\mid j\ {\rm absent})\ge\PP(E)\). Bayes' formula gives \(\PP(j\ {\rm occupied}\mid E)\le\PP(j\ {\rm occupied})\) whenever \(\PP(E)>0\). Multiply in label order. If an intermediate event has probability zero the bound is immediate. The degenerate one-label case is direct. The last inequality is \(1-x\le e^{-x}\).
+
+\subsection{From an isolated center to an arbitrary number of centers}
+\begin{proof}[Proof of Theorem~\ref{thm:trans}]
+Let \(A=V(\HH)\setminus B\) and give each site of \(A\) a uniform target among its \(k\) tokens. In a batch it takes its target if present. Given only previous misses and \(h\) remaining tokens, this means proposing each current token with probability \(1/h\). Once the choices on \(A\) are fixed, give each offered center any token which completes no forbidden tuple with those choices, if one exists. Every edge has a unique center, so all such choices are compatible.
+
+Fix a center \(v\) of degree \(n\). Label its tokens \(1,\ldots,k\) in order of offer, with a fixed order inside batches. In a given incident edge, each leaf token is assigned the label of the center token to which it is matched, if any, and is dry otherwise. The matching property permits each label at most once at a given site. Examine each leaf batch in order until the first target hit retires the leaf or the batch ends. If the center exhausts its budget, every one of its labels was blocked by a complete petal firing with that label. Lemma~\ref{lem:coupon} bounds this probability by \(P_s(n,k,0)\). Conversely, offer all living sites synchronously with the center and use single-token matched tuples on every available petal. Until the first unblocked label the center has no legal choice. It loses exactly when all \(k\) labels occur as constant petals. Thus the initial worst-continuation probability of center loss in the isolated painting game is exactly \(P_s(n,k,0)\). For instance, with three two-site petals and two labels it is \(1-2(3/4)^3+(1/2)^3=9/32\).
+
+Give each center \(v\) its isolated worst-continuation loss probability as risk. A local history records its remaining tokens, the remaining budgets at living petal sites, and which petals are still intact. A petal hit on a previous turn can never block a later token. At success assign value zero and at exhaustion assign one. Omitting moves that change nothing leaves a finite game tree. Its value is the maximum over allowed local offers of the expected next value, since the adversary can choose an optimal continuation separately after each response. In particular the projection of any prescribed global offer satisfies this Bellman inequality. One may include previously hit petals as irrelevant sites.
+
+At each actual turn use fresh independent proposals on \(A\) with the remaining-budget probabilities. These implement the isolated conditional target law at every fixed history, including histories reached by deterministic selection of earlier replies. The next risk of \(v\) is a function of its own petal-site proposals. Join centers which share a site. The graph has degree at most \(sd(d-1)\), and all nonneighbor risks jointly use coordinates disjoint from those of \(v\). Hence the Bellman mean bound implies~\eqref{eq:cond}. Exhaustion at a leaf is already excluded by its proposal law.
+
+Set \(U=\ln d\) and, for sufficiently large \(d\), take
+\[
+  k=\left\lceil\left(\frac{sd}{U-(2s+2)\ln U}\right)^{1/s}\right\rceil.
+\]
+Then \(d/k^{2s}=O_s(U^2/d)=o(1)\). The inequality
+\(\ln(1-x)\ge-x-O(x^2)\) at \(x=k^{-s}\) gives
+\[
+ k(1-k^{-s})^d
+ \ge k\exp\{-d/k^s-o(1)\}
+ \ge c_s U^{(2s+1)/s}.
+\]
+The last exponent exceeds one, so~\eqref{eq:couponbound} makes each initial risk at most \(1/[4(sd(d-1)+1)]\). Lemma~\ref{lem:transfer} finishes the proof. Choosing any one part of an \(r\)-partite \(r\)-graph gives an exact transversal.
+\end{proof}
+
+\section{Guarding exceptional edges}\label{sec:guards}
+
+An all-\(A\) edge can force a site to skip an otherwise useful offer. Charging the skip to that edge accounts for the real tokens spent. A skip can depend on a distant choice, so the leaf decisions within a single turn may already be dependent. We therefore maintain the coupon value \emph{after each query}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:guard}]
+Give every vertex \(b+q_A\) real tokens. Give each \(A\)-site a separate budget of \(b\) virtual queries. On a real turn process offered sites of \(A\) in the given order. Skip a site if taking the color would complete an all-\(A\) edge. Otherwise query one virtual token, provisionally painting with probability \(1/h\) when \(h\) virtual tokens remain. A miss spends that virtual token. The other vertices of an edge causing a skip have all just been painted and precede the skipped site. They can never cause a second skip through this same edge. At most \(q_A\) real offers at the site are skipped over the whole play. Its \(b\)th virtual query necessarily paints it.
+
+Process the offered vertices of \(B\) in order after \(A\). Paint a center whenever no earlier \(J_B\)-neighbor has just taken the color and no incident unique-center edge would be completed. The first rule prevents a designated pair from taking the color on the same turn, hence protects every multi-\(B\) edge. The second rule protects every single-\(B\) edge. Together with the guard on \(A\), this ensures legality.
+
+For a living center \(v\) index its first \(b\) real offers by distinct labels. When one of its petal sites is queried, assign the current label if \(v\) has such an offer on this turn, and a dry symbol otherwise. A label occurs at most once per site. At most \(q_B\) offers at \(v\) can be blocked by earlier designated partners, since each partner paints only once. If \(v\) survives its first \(b\) offers, at least \(b-q_B\) distinct labels were witnessed by full petals. It suffices to prevent that event. Condition~\eqref{eq:guardcond} already implies \(q_B<b\).
+
+Give each center the worst remaining probability of its witnessing event in the decision tree of Lemma~\ref{lem:coupon} at its current local history. This value is one once the event has occurred, and can be retired at zero when the center is safely painted. A skip entails no query. The isolated adversary can choose any permissible unused label at its next query, which includes any choice reserved in advance. For \emph{each} possible next site and symbol the conditional expected new value is at most the current maximum. This remains true after any fixed sequence of preceding global decisions, since a fresh \(1/h\) query realizes the corresponding local transition.
+
+Join two centers if their unique-center petals share a site. Each support has at most \(sd\) sites, each shared by at most \(d\) centers, so its degree is at most \(sd(d-1)\le sd^2\). The values changing at a query all contain the queried site in their supports and hence form a clique. Their initial risks are at most \(P_s(d,b,q_B)\) by Lemma~\ref{lem:coupon} and monotonicity in the number of petals. Condition~\eqref{eq:guardcond} initializes Lemma~\ref{lem:transfer}, and Lemma~\ref{lem:clique} permits a preserving answer to each successive query. The witnessing event is therefore impossible. Every center paints by its \(b\)th offer, and the real budgets suffice on both sides.
+
+For the asymptotic assertion put \(b=\lceil C(d/\ln d)^{1/s}\rceil\). First take a Poisson number \(N\) of trials of mean \(2d\). Since \(\operatorname{Var}N=2d\), \(\PP(N\ge d)\ge1/2\) for large \(d\). Monotonicity and independent Poisson counts for each label yield
+\[
+ P_s(d,b,q_B)\le 2\PP\{\Bin(b,e^{-2d/b^s})\le q_B\}.
+\]
+Indeed the generating function of label counts is
+\(\exp\{2d\,b^{-s}\sum_j(z_j-1)\}\), which factors. The mean number \(\mu\) of missing labels is at least \(b\,d^{-2/C^s}\). Choose \(2/C^s<\varepsilon\). Then \(\mu\) grows as a positive power of \(d\) up to a logarithmic factor and \(\mu\ge2q_B\) eventually. For a sum \(Z\) of independent indicators of mean \(\mu\), Markov's inequality on \(2^{-Z}\) gives \(\PP(Z\le\mu/2)\le 2^{\mu/2}e^{-\mu/2}\le e^{-\mu/8}\). Thus~\eqref{eq:guardcond} holds, and adding \(q_A\) proves the asserted order. If \(\varepsilon>1/s\), the integer bound on \(q_B\) forces \(q_B=0\) for \(d>1\), so the endpoint case applies.
+\end{proof}
+
+\begin{corollary}[Guarded batches]\label{cor:guardDP}
+Under the hypotheses of Theorem~\ref{thm:guard}, \(\dpp(\HH)\le b+q_A\) for the batched matching game.
+\end{corollary}
+\begin{proof}
+Order the tokens within each batch before inspecting any choices. At an \(A\)-site exclude each current token that would complete a forbidden tuple on an all-\(A\) edge using choices already made. Query the remaining tokens successively until a hit or the end of the batch. For any edge that causes an exclusion, all its other sites have just painted, the present site is last, and their choices extend to at most one forbidden tuple by the matching property. This edge therefore costs at most one excluded token in the entire game. Each surviving site has at most \(q_A\) such tokens and must fire by its \(b\)th executed query.
+
+On a multi-\(B\) edge project its tuple matching onto its designated pair. This is still a matching. At the later endpoint ban the token paired with the earlier endpoint's choice on this turn, if it exists. Two vertices belong together to at most one edge by linearity. Each earlier partner can therefore spoil at most one token over all the later endpoint's batches. Give a center any offered token that passes these pair tests and all its unique-center tests. Surviving the batch which spends its \(b\)th real token again requires at least \(b-q_B\) distinct labels blocked by full petals.
+
+For this claim, index center tokens consecutively through the batches. On each executed leaf query use the label of its matched center token, if among the first \(b\), and a dry symbol otherwise. Even in a single large batch, a particular label occurs at most once per leaf. A tuple which actually blocks that center token requires hits at all its sites with exactly that label. The same decision tree, local Bellman inequalities and per-query clique updates therefore exclude the witnessing event. All replies satisfy the full tuple restrictions, which proves the corollary.
+\end{proof}
+
+\subsection{A connected triple system without an exact transversal}
+Start from three disjoint copies of \(K_{3,3}\) and subdivide one edge in each copy once. Add a vertex \(z\) adjacent to all three subdivision vertices. The resulting graph \(G\) is simple, connected, cubic and triangle-free. Each subdivided lobe has seven vertices and only one edge to its complement. A perfect matching would have to use this edge at each lobe by parity, whereas the three edges share \(z\) (Figure~\ref{fig:gadget}).
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1.03cm,y=.8cm,line width=.48pt,
+  site/.style={circle,fill=black,inner sep=1.55pt},every node/.style={font=\small}]
+  \foreach \i/\y in {1/0,2/-1,3/-2}{
+    \coordinate (a\i) at (0,\y);
+    \coordinate (b\i) at (2.4,\y);
+  }
+  \foreach \i/\j in {1/2,1/3,2/1,2/2,2/3,3/1,3/2,3/3}
+     \draw (a\i)--(b\j);
+  \coordinate (u) at (1.2,.65);
+  \coordinate (z) at (4.1,.65);
+  \draw (a1)--(u)--(b1);
+  \draw (u)--(z);
+  \foreach \i in {1,2,3}{\node[site] at (a\i) {};\node[site] at (b\i) {};}
+  \node[site,label=above:$u_1$] at (u) {};
+  \node[site,label=above:$z$] at (z) {};
+  \foreach \i/\y in {2/1.5,3/-.65}{
+    \draw[rounded corners=4pt] (5.4,\y-.38) rectangle (8.0,\y+.38);
+    \draw (z)--(5.4,\y);
+    \node[site] at (5.4,\y) {};
+    \node at (6.7,\y) {lobe \(L_\i\)};
+  }
+\end{tikzpicture}
+\caption{The cubic graph defining the obstruction. The left lobe is a \(K_{3,3}\) with one edge subdivided at \(u_1\). Each of the three identical lobes sends exactly one bridge to \(z\).}\label{fig:gadget}
+\end{figure}
+
+Use the edges of \(G\) as sites and, for each vertex of \(G\), take its three incident edges as one triple. There are 33 sites and 22 triples. Two triples share at most one site, and their incidence graph is the subdivision of \(G\) replacing each graph edge by a path of length two. Thus its Berge girth is at least four. Selecting sites meeting every triple exactly once is exactly selecting a perfect matching of \(G\), which is impossible.
+
+Put all these sites in \(A\). Attach a sunflower with \(d\ge3\) triples by identifying one of its leaves with a gadget site, putting its center in \(B\) and its other leaves in \(A\). The shared site separates the two incidence graphs, so each Berge cycle lies entirely on one side. The hypergraph is connected and has maximum degree \(d\). Every gadget site meets only two all-\(A\) triples, so any order gives \(q_A\le2\), and the pair graph is empty, giving \(q_B=0\). Any exact transversal would restrict to one on the gadget. To see both types of exceptional edge in the same example, attach one more triple at a different sunflower leaf, with its two new vertices in \(B\). Its designated pair gives \(q_B=1\), and the same girth, degree and obstruction persist.
+
+\section{Degree risks and their limits}\label{sec:hardcore}
+
+In the ordinary game let \(P\) be the primal graph, joining two sites in a common edge. Write \(P^j\) for the graph joining distinct sites at primal distance at most \(j\). An edge is unresolved if every site on it is still blank at the turn boundary. Write \(D\) for the number of unresolved edges at a blank vertex and \(h\) for its remaining tokens. When the vertex misses, \(X\) counts the distinct incident unresolved edges hit by the reply, so its new degree is \(D-X\). Even several hits in one edge give only one unit of credit.
+
+A \emph{degree certificate} places a risk at each blank vertex, sets the risk of a painted vertex to zero, and assigns risk at least one at exhaustion. The tests below require strict Shearer initialization on the indicated graph and the per-vertex conditional mean bound~\eqref{eq:cond} at each offer. In particular they require its unconditional mean bound at an initial offer. A separable risk is \(W(D)e^{-th}\) with \(t>0\), \(W\) nondecreasing and \(W(0)\ge1\). We may divide by \(W(0)\) throughout. A raw hard-core draw on an offer chooses a legal independent set \(I\) with probability proportional to \(\prod_{u\in I}\lambda_u\), using positive finite activities. Write \(p_u=\lambda_u/(1+\lambda_u)\).
+
+\begin{theorem}[Token costs for degree certificates]\label{thm:barrier}
+Fix \(s\ge2\) and put \(U=\ln d\).
+\begin{enumerate}
+\item For a common fixed activity, the least separable degree factor and the exact worst center loss on a star are given by~\eqref{eq:degreeopt} and~\eqref{eq:bellman}, respectively.
+\item A raw hard-core draw with a separable risk on \(P^2\) requires
+\(k=\Omega_s(d^{1/s}U^{1-1/s})\), even for a degree-dependent activity. The same lower bound holds for arbitrary tables \(W(D,h)\) and \(p(D,h)\) satisfying all the local star rows at every state. A common activity and a separable risk attain the upper order \(O_s(d^{1/s}U^{1-1/s})\) on linear hypergraphs of Berge girth at least four.
+\item With \emph{any} law of legal replies, a separable degree certificate on \(P^2\) requires \(k=\Omega_s(d^{1/s}U^{1-2/s})\), already on initial high-girth tests. For the exponential risk \(e^{\theta D-th}\), \(\theta\ge0\), and the graph \(P^{2R}\), the initial tests require
+\begin{equation}\label{eq:radius}
+ k=\Omega_s\!\left(d^{1/s} R^{1-1/s} U^{1-2/s}\right),
+                  \qquad 1\le R\le U,\quad R\in\mathbb N .
+\end{equation}
+\item On a fully offered \(d\)-petal triple star, a first independent proposal with deletion of all colliding sites, followed by a common-activity draw on pair traces, common thinning, and full-triple cleanup as in Section~\ref{sec:shrink}, has optimal center marginal of order \(d^{-1/2}\).
+\end{enumerate}
+\end{theorem}
+
+\subsection{The conditional petal law}
+Suppose \(\HH\) is linear and has Berge girth at least four. Fix an offered center \(v\) and condition the hard-core draw on the spins outside its closed primal neighborhood. Each unresolved \(e\ni v\) has a disjoint \(s\)-site petal. An edge away from \(v\) meets the entire open primal neighborhood in at most one site, even counting petals of previously resolved edges. Two sites in one petal would violate linearity, and two in different petals would give a Berge triangle. Thus exterior constraints can only make individual petal sites unavailable. Conditional also on \(v\) being blank, the available petal spins are independent Bernoulli variables of parameters \(p_u\). Assign \(p_u=0\) to unavailable or unoffered sites.
+
+Put \(a_e=\prod_{u\in e-v}p_u\) and \(q_e=1-\prod_{u\in e-v}(1-p_u)\).
+Under this blank-center law, \(X\) is a sum of independent indicators of means \(q_e\). Write \(\E_0\) for expectation under this law. The ratio of the center-hit partition weight to the blank-center weight is \(\lambda_v\prod_e(1-a_e)\), since the center may be inserted exactly when no whole petal is occupied. Consequently for any function \(f\),
+\begin{equation}\label{eq:petallaw}
+  \E[\ind_{\{v\ {\rm blank}\}}f(D-X)\mid{\rm exterior}]
+  =\frac{\E_0 f(D-X)}{1+\lambda_v\prod_e(1-a_e)} .
+\end{equation}
+The random next risk at \(v\) depends only on spins in \(N_P[v]\). Freezing an unoffered risk at its old value, we see that the exterior determines all risks at distance greater than two. Thus a bound conditional on the exterior implies~\eqref{eq:cond} for \(P^2\) by the tower law, and \(\Delta(P^2)\le(sd)^2\). The girth is needed for the product law. For example, in the three edges \(\{v,a,b\},\{v,c,e\},\{a,c,z\}\), conditioning on \(z\) occupied prevents \(a,c\) from both being occupied even when \(v\) misses. Also, for other positive petal probabilities fixed, \(q_e/a_e\) has the form \((A+Bp_u)/(Cp_u)\) with \(A,B\ge0,C>0\), so it decreases with \(p_u\).
+
+\subsection{Exact optimization at fixed activity}
+Write \(0<p<1\), \(\lambda=p/(1-p)\), \(q=1-(1-p)^s\), \(w=1-p^s\) and \(M=e^{-t}\). If \(m\) of the \(D\) petals are fully available, their costs sum to \(\Bin(m,q)\). Other petals have \(a_e=0\) and can only increase \(X\). For nondecreasing \(W\), the complete list of sufficient drift inequalities is therefore
+\begin{equation}\label{eq:starrow}
+ \sum_{j=0}^{m}\beta_{mj}W(D-j)\le M(1+\lambda w^m)W(D),
+ \qquad
+ \beta_{mj}=\binom mj q^j(1-q)^{m-j},\quad 0\le m\le D .
+\end{equation}
+Here the factor \(M\) on the right accounts for the one token spent. A bare star offer consisting of the center and exactly \(m\) whole petals attains each row. The row for \(m=0\) requires \(M\ge1-p\). Given this condition and \(W(0)=1\), the pointwise least nondecreasing feasible factor is
+\begin{equation}\label{eq:degreeopt}
+ W(D)=\max\left\{W(D-1),\
+  \max_{1\le m\le D}
+    \frac{\sum_{j=1}^m\beta_{mj}W(D-j)}
+         {M(1+\lambda w^m)-\beta_{m0}}\right\},\qquad D\ge1 .
+\end{equation}
+Indeed \(\beta_{m0}=(1-p)^{sm}<1-p\) for \(m\ge1\). Isolating the zero-cost term in~\eqref{eq:starrow} therefore gives a necessary lower bound with positive denominator. Using equality with the maximum enforces every row, and induction in \(D\) proves minimality.
+
+At fixed \(p\), without separability, set \(V(D,0)=1\). For \(h\ge1\) the exact worst loss probability at a fresh star center with \(h\) more offers is
+\begin{equation}\label{eq:bellman}
+ V(D,h)=\max_{0\le m\le D}
+     \frac{\sum_{j=0}^m\beta_{mj}V(D-j,h-1)}{1+\lambda w^m}.
+\end{equation}
+For fixed \(h\) the right side is nondecreasing in \(D\), by induction in \(h\), since increasing \(D\) preserves each old row and enlarges its arguments. Thus partial petals cannot increase the loss above a whole-petal row. Moves omitting the center can only destroy future petals and do not spend a center token. Conversely, starting with common budget \(h\), offer the center and the maximizing collection of whole petals after each miss. An intact petal has lost no vertex, and its leaves have spent at most as many tokens as the center. These offers remain possible until the last center query. This proves equality for the center's loss and establishes part~1 of Theorem~\ref{thm:barrier}.
+
+\subsection{The raw-draw lower and upper bounds}
+For every \(1\le D\le d\) and \(0\le m\le D\) take a separate star of \(D\) petals. At each leaf add \(D-1\) private edges with new vertices. Offer the center and all sites of \(m\) central petals, with every private site unoffered. The participating vertices in this component all have initial degree \(D\). Use the disjoint union of the tests in a \emph{single} offer. A common activity, or one prescribed by degree on that offer, must then use the same \(p\) on all rows for a given \(D\), even when the rule may inspect the offer. The unconditional expected risk in this component gives~\eqref{eq:starrow}. In a degree-\(d\) component the \(sd\) central leaves form a clique in \(P^2\), all of degree \(d\) in the hypergraph. Its Shearer polynomial is \(1-sd\,W(d)e^{-tk}\), so
+\begin{equation}\label{eq:initclique}
+                        tk>\ln(sd)+\ln W(d).
+\end{equation}
+
+We record the elementary choice of a row that makes the denominator in~\eqref{eq:bellman} small. For \(\eta>0\) let \(\rho=\min(\eta,1)\).
+If \(\lambda\le\eta\), take \(m=0\). Otherwise there is an integer \(m\ge1\) such that
+\begin{equation}\label{eq:chooserow}
+ \ln(1+\lambda w^m)\le\eta,\qquad
+ m\le C_s\rho^{-s},\qquad mq\le C_s\rho^{1-s}.
+\end{equation}
+In fact take \(m=\max(1,\lceil\ln(\lambda/\eta)/(-\ln w)\rceil)\).
+Then \(\lambda w^m\le\eta\). If \(p\le1/2\), we have \(\eta<\lambda\le2p\), \(\rho=\eta\), \(-\ln w\ge p^s\), and \(q\le sp\). With \(y=p/\eta>1/2\), the bounds follow from the boundedness of \(y^{-s}\ln(2y)\) and \(y^{1-s}\ln(2y)\) on \(y\ge1/2\), absorbing the ceiling. If \(p>1/2\), then \(-\ln w\ge-\ln(1-2^{-s})>0\) and \(w\le s(1-p)\) gives \(\ln\lambda\le-\ln w+\ln s\). Hence \(m=O_s(1+\ln(1/\rho))\), which gives both estimates for \(s\ge2\). The lower tests also allow endpoint activities interpreted by limits. At \(p=0\) the zero-petal row suffices for~\eqref{eq:chooserow}. At the other endpoint, as \(p\uparrow1\), take \(m=2\), since \(\lambda(1-p^s)^2\to0\) and \(mq\le2\).
+
+Set \(\tau=\min(t,1)\) and use~\eqref{eq:chooserow} with \(\eta=t/2\). The row \(m=0\) of~\eqref{eq:starrow} forces \(\lambda\ge e^t-1>t/2\), so the chosen row has \(m\ge1\). Increasing \(C_s\) if necessary, \(m\le C_s\tau^{-s}\) and \(mq\le C_s\tau^{1-s}\). Put
+\[
+ m_0=\lceil C_s\tau^{-s}\rceil,\qquad
+ \gamma=\frac{t}{2C_s\tau^{1-s}},\qquad L(D)=e^{\gamma(D-m_0)} .
+\]
+For \(D\ge m_0\) this row fits. Jensen's inequality for \(X\sim\Bin(m,q)\) gives
+\[
+ \E e^{-\gamma X}\ge e^{-\gamma mq}\ge e^{-t/2}
+                      \ge M(1+\lambda w^m).
+\]
+Thus \(L\) satisfies the reverse of~\eqref{eq:starrow} on this row. For \(D<m_0\), \(L(D)\le1\le W(D)\). For each following \(D\) subtract the term \(\beta_{m0}\) from the diagonal for both sequences. Its remaining coefficient is positive by~\eqref{eq:degreeopt}, and induction on the strictly smaller arguments gives \(W(D)\ge L(D)\). The row and activity may vary from degree to degree.
+
+If \(m_0>d/2\), then \(t=O_s(d^{-1/s})\) for large \(d\), and~\eqref{eq:initclique} gives \(k=\Omega_s(d^{1/s}U)\). Otherwise \(d-m_0\ge d/2\) and the two initialization costs give
+\[
+                       k\ge U/t+c_s d\tau^{s-1}.
+\]
+For \(t\ge1\) this is linear in \(d\). For \(t<1\), if \(t\le(U/d)^{1/s}\) the first term is at least \(d^{1/s}U^{1-1/s}\). Above that threshold the second term gives the same order.
+
+For the matching upper order choose \(p=(U/d)^{1/s}\), \(\theta=p^s\), \(W(D)=e^{\theta D}\), and \(t=p/8\). Dividing the numerator of~\eqref{eq:starrow} by \(W(D)\) gives \((1-q(1-e^{-\theta}))^m\). If \(m p^s\le1\), then \(w^m\ge1/4\) for large \(d\), whence \(\ln(1+\lambda w^m)\ge p/8\), while the numerator ratio is at most one. If \(m p^s>1\), that ratio is at most \(e^{-mq\theta/2}\le e^{-p/2}\), since \(q\ge p\). Both cases prove the drift. Taking
+\[
+             k=\left\lceil\frac{\theta d+\ln(4((sd)^2+1))}{t}\right\rceil
+\]
+initializes Lemma~\ref{lem:transfer} on \(P^2\). Formula~\eqref{eq:petallaw} justifies the conditional bounds on graphs of the stated girth, giving the asserted upper order.
+
+\paragraph{A full two-variable table.}
+Let \(W(D,0)\ge1\), \(W(D,h)\ge0\), and suppose that for every \(D,h\ge1\) one activity \(p(D,h)\) makes \(W(D,h)\) dominate \emph{all} rows on the right of~\eqref{eq:bellman} with \(W\) in place of \(V\). This tests every homogeneous degree and budget, including states a particular strategy might avoid. Set
+\[
+ k_0=\lfloor c_s d^{1/s}U^{1-1/s}\rfloor,\qquad z=U/(2k_0).
+\]
+For large \(d\), \(0<z<1\). Use~\eqref{eq:chooserow} with \(\eta=z\), allowing \(m=0\). While \(D\ge D_*=\lceil C_sz^{-s}\rceil+1\), the selected row has multiplier \((1+\lambda w^m)^{-1}\ge e^{-z}\) and mean degree decrement at most \(C_s z^{1-s}\).
+
+Starting from \(d\) and any \(k\le k_0\), run the binomial transitions of these rows, stopping below \(D_*\) or after \(k\) steps. We have \(D_*\le d/4\) eventually, since \(z^{-s}=O_s(c_s^s d/U)\). The expected total stopped decrement is at most \(k_0 C_s z^{1-s}\le d/4\) for sufficiently small \(c_s\), by substitution. Falling below \(D_*\) costs more than \(3d/4\), so with probability at least \(1/2\) all \(k\) steps survive. Iterate the row inequalities, discarding other paths by nonnegativity. The terminal payoff on surviving paths is at least one, hence
+\[
+                    W(d,k)\ge \tfrac12e^{-zk}\ge\tfrac12 d^{-1/2}.
+\]
+This contradicts \(sd\,W(d,k)<1\) on the initial clique. This proves part~2 under the full-table hypothesis. For separable risks the initial-position tests above suffice.
+
+\subsection{An independence-ratio test for arbitrary samplers}
+The construction in Theorem~\ref{thm:lower} below gives, for every sufficiently large \(m\), a finite linear core of any prescribed fixed girth, maximum degree at most \(m\), and independence ratio at most \(A=C_s(\ln m/m)^{1/s}\). Here independence ratio means maximum independent-set size divided by order. The construction uses no painting result.
+
+Take \(m=\lfloor d/U\rfloor\). For each \(m\le D\le d\), take a copy of such a core and pad each core vertex to degree \(D\) by private edges. Offer just the core vertices in each component, and include the clique test tree giving~\eqref{eq:initclique} in the same instance. Private edges introduce no Berge cycles. For an arbitrary law of legal replies \(I\), sample a uniformly random core vertex \(v\) independently of \(I\). Let \(B_0\) be its blank event. Then
+\begin{equation}\label{eq:coremom}
+ \PP(B_0)\ge1-A,\qquad \E[\ind_{B_0}X_v]\le smA .
+\end{equation}
+Indeed \(I\) contains at most an \(A\) fraction of the core. It hits at most \(m|I_{\rm core}|\) core edges, each with at most \(s\) blank sites. A private edge cannot contribute at a blank core vertex. Summing this count over vertices and averaging proves the second inequality. Averaging the necessary unconditional drift over the same vertices yields
+\begin{equation}\label{eq:averow}
+                     e^{-t}W(D)\ge \E[\ind_{B_0}W(D-X_v)] .
+\end{equation}
+
+If \(t\le4A\), initialization gives \(k\ge U/(4A)\). Otherwise, with \(\gamma=t(1-A)/(2smA)\), conditional Jensen gives
+\[
+ \E[\ind_{B_0}e^{-\gamma X_v}]
+    \ge (1-A)\exp\{-\gamma smA/(1-A)\}\ge e^{-t}.
+\]
+Here \(-\ln(1-A)\le2A<t/2\) for large \(d\). Thus \(L(D)=e^{\gamma(D-m)}\) satisfies the reverse of~\eqref{eq:averow} and \(L(D)\le W(D)\) below \(m\). To use induction, let \(a_0=\PP(B_0,X_v=0)\) in this row. If \(a_0\ge e^{-t}\), positivity of \(W\) in~\eqref{eq:averow} forces equality and zero mass at positive cost on \(B_0\). This contradicts \(\PP(B_0)\ge1-A>e^{-t}\). The diagonal \(e^{-t}-a_0\) is positive, so moving its term to the left proves \(W(D)\ge L(D)\) successively up to \(d\). By~\eqref{eq:initclique},
+\[
+ k\ge \gamma(d-m)/t=(d-m)(1-A)/(2smA)=\Omega_s(U/A).
+\]
+Since \(A=O_s((U^2/d)^{1/s})\), both cases give the first bound in part~3.
+
+A related conclusion holds for arbitrary nonnegative tables when the averaged rows are required for \emph{every} \(D,h\) with \(D\ge m,\,h\ge1\). Namely, require \(W(D,h)\ge \E[\ind_{B_0}W(D-X_v,h-1)]\), a law satisfying~\eqref{eq:coremom} at each row, and \(W(D,0)\ge1\). Run the decrement law conditional on \(B_0\) until the degree falls below \(m\) or \(k\) steps elapse. Its mean cost per step is at most \(smA/(1-A)\) and its multiplier at least \(1-A\). For \(k\le c_s U/A\), the expected stopped cost is at most \(d/4\) for small \(c_s\). Since \(d-m>d/2\), at least half the paths survive all steps. Iteration gives \(W(d,k)\ge(1-A)^k/2\ge e^{-2Ak}/2>d^{-1}\) for sufficiently small \(c_s\) and large \(d\), contradicting initialization.
+
+\paragraph{Increasing the radius.}
+For~\eqref{eq:radius} take a finite \(d\)-regular component of sufficiently large girth, furnished by the elementary lift in Section~\ref{sec:lift}. A primal ball of radius \(R\) is a clique in \(P^{2R}\). On the incidence tree its \(R\)th layer has \(sd[s(d-1)]^{R-1}\ge(d-1)^R\) vertices. The finite component may have girth depending on \(R,d\) to realize this ball. All clique vertices have initial risk \(e^{\theta d-tk}\). Positivity requires
+\begin{equation}\label{eq:radinit}
+                tk>\theta d+R\ln(d-1).
+\end{equation}
+In a second component put \(m=\lfloor d/(RU)\rfloor\), use the high-girth core of maximum degree \(m\), pad its vertices to degree \(d\), and offer only those core sites. The mean inequality for an exponential risk and~\eqref{eq:coremom} imply
+\[
+ e^{-t}\ge\E[\ind_{B_0}e^{-\theta X_v}]
+       \ge (1-A)\exp\{-\theta smA/(1-A)\}.
+\]
+It follows that \(t\le2A(1+s\theta m)\) eventually. Since \(d\ge mRU\) and \(\ln(d-1)\ge U/2\) for large \(d\), the right side of~\eqref{eq:radinit} is at least \(c_s RU(1+s\theta m)\). Therefore \(k\ge c'_s RU/A\). Uniformly for \(1\le R\le U\), \(m\ge d/(2RU)\) and \(\ln m\le U\), giving~\eqref{eq:radius}. This proof uses only initial positions and the expectation of a legal reply. It imposes no independence assumption on the sampler.
+
+\subsection{Two-stage shrinking on a full star}\label{sec:shrink}
+Consider triples. Let \(S\) be the offer and \(A_1\subseteq S\) an independent first-stage set. A subset \(I\subseteq S\setminus A_1\) extends it precisely when \(I\) contains none of the traces \(e\setminus A_1\) for \(e\subseteq S\). This follows by testing \(e\subseteq A_1\cup I\). The traces have sizes one, two and three. If the hypergraph is linear and Berge-triangle-free, the graph of pairs is triangle-free because a triangle would lift to three distinct parent triples meeting cyclically at its three vertices. With only linearity there may be a triangle, by attaching a different seed site to each side of a triangle. In a full linear triple star, condition the center to be absent from a Bernoulli \(p\) seed before any cleanup. Its number of pair traces is exactly \(\Bin(d,2p(1-p))\), by disjointness. A double-seeded petal also makes a singleton trace at the center.
+
+For example, for \(\{0,1,2\},\{2,3,4\}\) and \(A_1=\{0\}\), the pair constraint allows \(\{2,3,4\}\), itself a full triple. With \(A_1=\{1,2\}\) a singleton forbids 0. On a seed-free region with empty pair graph, common-activity hard-core and independent thinning produce independent proposals with some probability \(p\). If all members of every fully proposed edge are deleted, a degree-\(d\) center with disjoint petals survives with probability
+\begin{equation}\label{eq:cleanup}
+                 p(1-p^s)^d .
+\end{equation}
+Writing \(x=p^s\), the log derivative is \(1/(sx)-d/(1-x)\), so the unique optimum is \(x=1/(1+sd)\) with value asymptotic to \((esd)^{-1/s}\). This conditional calculation alone does not bound the unconditional performance of two stages.
+
+For the unconditional test, offer a full \(d\)-petal triple star. First propose sites independently with common probability \(p_1\) and delete all sites of fully proposed triples. The probability of painting the center in stage one is \(p_1(1-p_1^2)^d\). On a center miss, a double-seeded petal forbids it. Otherwise let \(M\) count singly seeded petals. Among feasible sites the pair graph at the center is a star with \(M\) leaves, and the other \(2(d-M)\) leaves are isolated. Sample the graph hard-core set with common activity \(\lambda\), thin it independently with common retention \(u\), and delete each new vertex in a remaining full triple. Conditional on this seed, the additional center probability equals
+\begin{equation}\label{eq:twostar}
+ \frac{u\lambda}{\lambda+(1+\lambda)^M}
+          \left[1-\left(\frac{u\lambda}{1+\lambda}\right)^2\right]^{d-M}.
+\end{equation}
+Indeed the graph-star weights with the center in or out are \(\lambda\) and \((1+\lambda)^M\). On a hit the isolated leaves are still independent, each retained with probability \(y=u\lambda/(1+\lambda)\). Each untouched petal must avoid two such hits.
+
+If \(M\le d/2\), the first factor of~\eqref{eq:twostar} is at most \(y\). The bound \(y(1-y^2)^{d-M}=O(d^{-1/2})\) follows from~\eqref{eq:cleanup}. If \(M>d/2\) and \(M>1\), the first factor is at most \(\lambda/(1+\lambda)^M\le1/(M-1)\), as maximization at \(\lambda=1/(M-1)\) shows. Both bounds are uniform even when \(\lambda,u\) are chosen after seeing the seed. Stage one also has this upper order, and its optimal \(p_1=(1+2d)^{-1/2}\) supplies a matching lower order. This proves part~4 and completes Theorem~\ref{thm:barrier}.
+
+\section{How many parallel stages does one offer need?}\label{sec:stages}
+
+Consider a full offer. Independently assign each vertex its first and only attempt level. Level \(i\) has mass \(p_i\), \(1\le i\le T\), and with probability \(1-\sum_i p_i\) the vertex never attempts. At level \(i\) discard any scheduled vertex that together with earlier acceptances already contains an edge. Call the remaining scheduled vertices eligible. In the union of the earlier acceptances and the eligible vertices, find every full edge and reject all its current members. Accept all other eligible vertices permanently. At each level the accepted set stays independent, since an edge newly contained in it would have had all its current members rejected.
+
+\begin{theorem}[Parallel stage count]\label{thm:stages}
+On the infinite \((d,s+1)\)-regular incidence tree, \(d\ge2\), \(s\ge2\), the root acceptance probability after \(T\) stages is at most
+\[
+                   \left(\frac{T}{e(d-1)}\right)^{1/s}.
+\]
+For fixed \(s\), all sufficiently large \(d\), and every integer \(1\le T\le\lfloor\ln(d-1)/(4s)\rfloor\), there are masses attaining at least
+\[
+                   \frac1{32}\left(\frac{T}{d-1}\right)^{1/s}.
+\]
+Both statements hold for each vertex of a fully offered finite regular hypergraph of incidence girth greater than \(8T+8\). Such finite hypergraphs exist for all these parameters. Thus \(\Theta_s(\ln d)\) stages are necessary and sufficient to reach density of order \((\ln d/d)^{1/s}\) in this model.
+\end{theorem}
+
+\begin{proof}
+Put \(m=d-1\). Delete a parent edge of a vertex of the tree. In the resulting forward branch let \(F\) be the probability its initial vertex was accepted before stage \(i\), and let \(R_0\) be the corresponding probability at a full root. Both start at zero. If the initial vertex is scheduled now, it has been inert at every earlier level. Its \(m\) forward edges then carry independent groups of \(s\) child branches. The probability that this vertex is scheduled now and passes the test from previously accepted children, computed with its parent edge deleted, is
+\[
+                            b=p_i(1-F^s)^m .
+\]
+For a vertex scheduled now, a child blocks through its forward edge only as part of a full group. A child qualifies either through previous acceptance, of probability \(F\), or through a current attempt eligible from its own forward edges, of probability \(b\). The two events are disjoint. The parent vertex is still unaccepted at the preliminary test, so its presence cannot make a child ineligible through the joining edge. An edge whose children were all previously accepted already prevents eligibility at the parent. Other full groups cause rejection at the simultaneous cleanup. This describes all failures and uses the children's eligibility before that cleanup. Thus the increments at the branch vertex and at the root are
+\begin{align}
+ \Delta F &=p_i[1-(F+b)^s]^m
+  =b\left(1-\frac{(F+b)^s-F^s}{1-F^s}\right)^m,\label{eq:increment}\\
+ \Delta R_0&=\Delta F[1-(F+b)^s].\label{eq:rootincrement}
+\end{align}
+If \(F=1\), all later increments vanish. In~\eqref{eq:increment} the factor \(p_i\) is unconditional. Conditioning on an attempt now makes the initial vertex inert earlier and leaves all forward attempt levels independent.
+
+Let \(u=m[(F+b)^s-F^s]\). The bracket in~\eqref{eq:increment} gives \(\Delta F\le b e^{-u}\). By convexity on \([F,F+b]\),
+\[
+       m[(F+\Delta F)^s-F^s]\le u e^{-u}\le 1/e ,
+\]
+also when \(b=0\). Summing gives \(F_{\rm final}^s\le T/(em)\), and~\eqref{eq:rootincrement} gives \(R_{0,{\rm final}}\le F_{\rm final}\).
+
+For the lower bound prescribe \((F+b)^s=F^s+1/m\) at each stage and set \(p_i=b/(1-F^s)^m\). These are admissible masses. Indeed one can first define the increments algebraically. Inductively the preceding upper increment bound gives \(F^s\le (i-1)/(em)\), so \(F^s+1/m\le1/2\) for large \(m\) throughout the stated range, and the next bracket is well defined. Since \((F+b)^s-F^s\ge b^s\), we have \(b\le m^{-1/s}\). Using \(-\ln(1-F^s)\le2F^s\) gives
+\[
+            \sum_{i\le T}p_i\le Tm^{-1/s}e^{2T/e}<1 .
+\]
+The last inequality follows from \(T\le\ln m/(4s)\), since the right side is \(O_s((\ln m)m^{-(1-1/(2e))/s})\).
+
+Now \(\Delta F/b=(1-1/(m(1-F^s)))^m\ge(1-2/m)^m\ge1/16\) for \(m\ge4\) (the last power increases with \(m\)). Replacing \(b\) by \(b/16\) in the binomial expansion of \((F+b)^s-F^s\) retains at least \(16^{-s}\) of the increment. Summing yields \(F_{\rm final}^s\ge T/(16^s m)\). Also \(1-(F+b)^s\ge1/2\) at every stage, so \(R_{0,{\rm final}}\ge F_{\rm final}/2\), proving the lower bound. The upper estimate forces \(T\ge c_s\ln d\) for any prescribed positive multiple of the target density (with the constant depending also on that multiple). Taking \(T=\lfloor\ln m/(4s)\rfloor\) achieves a positive multiple.
+\end{proof}
+
+\subsection{Finite regular examples}\label{sec:lift}
+One stage determines eligibility from earlier acceptances at primal distance one, and cleanup from eligibility and acceptances at distance one. By induction after \(T\) stages the root depends only on attempts within primal distance \(2T\), hence within incidence distance \(4T\). If the incidence girth is greater than \(8T+8\), that neighborhood is a tree. Indeed an extra edge or two different shortest paths in a breadth-first exploration to depth \(4T\) would give a cycle of length at most \(8T+1\). The branch calculation therefore has the same law at every vertex of the finite hypergraph.
+
+To construct finite examples, start from the complete bipartite graph \(K_{s+1,d}\), with site degrees \(d\) and edge-node degrees \(s+1\). Given a finite bipartite base graph \(G=(V,E)\), replace \(v\) by the sites \((v,x)\), \(x\in\mathbb F_2^E\). Above \(e=vw\) join \((v,x)\) to \((w,x+\mathbf e_e)\), where \(\mathbf e_e\) is its coordinate vector. Each vertex sees exactly one lift of each incident edge, so both degrees are preserved. A cycle projects to a closed walk with no immediate reversal, also at its joining point. If the base has girth \(g_0\), such a walk of length at most \(g_0\) must be a simple cycle of length \(g_0\), since a repeated vertex would give a shorter subwalk containing a cycle. A simple cycle uses each of its edges once and its total translation \(\sum_{e\ {\rm on\ cycle}}\mathbf e_e\) is nonzero. It cannot lift closed. Thus the lift has strictly larger girth. Iterate, taking a connected component if needed. Reading the edge-nodes of the resulting graph as hyperedges gives a regular uniform hypergraph whose edges are distinct and meet in at most one site because the incidence girth exceeds four. This proves the finite assertions of Theorem~\ref{thm:stages} and supplies the ball used in~\eqref{eq:radinit}.
+
+\subsection{Serial priorities and the root of a star}
+For comparison assign independent uniform priorities in \([0,1]\) and accept a vertex at its priority whenever it creates no full edge with earlier acceptances. The regular-tree equation for this random greedy process, studied by Nie and Verstra\"ete~\cite{NV}, is a continuous counterpart of~\eqref{eq:increment}. Decisions on the infinite tree are well defined. The probability of any decreasing path of length \(j\) from a fixed site is at most \((sd)^j/(j+1)!\), by counting paths with distinct vertices and their relative orders. It tends to zero. In a finitely branching graph arbitrarily long such paths would yield an infinite path, by successively choosing a child with arbitrarily long continuations. Thus all earlier decisions on which a fixed site depends form a finite search.
+
+Write \(F(t)\) for branch acceptance by time \(t\) and \(R_0(t)\) for root acceptance. Conditional on the branch vertex having priority \(t\), its independent forward branches have evolved while it was inert. The vertex is accepted precisely when no forward group of \(s\) children has been fully accepted. Integrating in \(t\) gives differentiable functions satisfying
+\[
+ F'(t)=(1-F(t)^s)^m,\qquad
+ R_0'(t)=(1-F(t)^s)^{m+1},\qquad F(0)=R_0(0)=0 .
+\]
+Dividing these derivatives and integrating yields \(R_0=F-F^{s+1}/(s+1)\). Separation gives \(1=\int_0^{F(1)}(1-x^s)^{-m}\dd x\). At \(y=(a\ln m/m)^{1/s}\) for fixed \(a>0\), the integral up to \(y\) is at most \(y\,m^{a+o(1)}=o(1)\) if \(a<1/s\), using \(my^{2s}=o(1)\). If \(a>1/s\), choose \(0<c<1\) with \(ac^s>1/s\). On \([cy,y]\) the integral is at least \((1-c)y\,m^{ac^s}\), which tends to infinity. Monotonicity proves \(mF(1)^s\sim(\ln m)/s\), and \(R_0(1)\sim F(1)\).
+
+On an \(m\)-petal star all leaves preceding the center are accepted. Conditional on its priority \(t\), the center is accepted with probability \((1-t^s)^m\). Hence its marginal is
+\[
+      \int_0^1(1-t^s)^m\dd t\sim \Gamma(1+1/s)m^{-1/s}.
+\]
+Under the substitution \(u=m^{1/s}t\), the rescaled integrand tends to \(e^{-u^s}\) and is dominated by that integrable function after extension by zero. Thus the regular-tree density does not extend pointwise to all offers. A parallel distinction holds for hard-core occupancy. A translation-invariant branch law with independent forward branches and common activity \(\lambda\) satisfies \(x/(1-x)=\lambda(1-x^s)^m\) by insertion at its root. The two sides are respectively increasing and decreasing in \(x\). At \(x=(a\ln m/m)^{1/s}\) their order changes between \(a<1/s\) and \(a>1/s\), for fixed \(\lambda>0\), giving \(mx^s\sim(\ln m)/s\). The certificate in Theorem~\ref{thm:barrier} has to control every offer and every relevant exterior.
+
+\section{A high-girth lower bound}\label{sec:lower}
+
+The online problem has a lower bound independently of how Painter uses the past. Offering every blank vertex on every turn forces any winning reply sequence to partition the vertices into at most \(k\) independent sets. We keep track of the coefficient in the elementary random construction, since it already excludes one possible leading constant for the online bound.
+
+\begin{theorem}\label{thm:lower}
+For fixed \(r=s+1\ge3\) and fixed integer \(g\), there are \(r\)-uniform linear hypergraphs \(\HH\) of arbitrarily large order, Berge girth at least \(g\), and maximum degree at most \(d\), satisfying, as \(d\to\infty\),
+\[
+     \pnt(\HH)\ge\chi(\HH)\ge
+     \left[\left(\frac{s}{s+1}-o(1)\right)\frac{d}{\ln d}\right]^{1/s}.
+\]
+In fact the same lower bound holds for \(|V(\HH)|/\alpha(\HH)\).
+\end{theorem}
+\begin{proof}
+Fix \(\epsilon>0\), \(0<\delta<\epsilon/[2(1+\epsilon)]\), and take \(d\) sufficiently large and fixed before letting \(n\) tend to infinity. Select each \(r\)-set on \(n\) vertices independently with probability
+\[
+             p=\frac{(1-\delta)d}{\binom{n-1}s},\qquad
+             a=\left(\frac{(1+\epsilon)(s+1)\ln d}{sd}\right)^{1/s}.
+\]
+For large \(n\), \(p<1\). With \(t=\lceil an\rceil\), the expected number of independent \(t\)-sets is \(\binom nt(1-p)^{\binom tr}\). Since \(\binom nt\le(en/t)^t\) and \(1-p\le e^{-p}\), its logarithm is at most
+\[
+        n\{a\ln(e/a)-(1-\delta)d\,a^{s+1}/(s+1)+o_n(1)\}.
+\]
+Here \(p\binom tr/n\longrightarrow (1-\delta)d a^{s+1}/(s+1)\). Writing \(U=\ln d\), we have
+\[
+ \ln(e/a)=U/s-(\ln U)/s+O_{s,\epsilon}(1),\qquad
+ \frac{(1-\delta)d a^s}{s+1}=\frac{(1-\delta)(1+\epsilon)}{s}\,U.
+\]
+The coefficient in the second expression is greater than \(1/s\). Thus for large fixed \(d\) the expectation tends to zero with \(n\), and with probability tending to one there is no independent \(t\)-set.
+
+At a vertex the degree \(Z\) is binomial of mean \((1-\delta)d\). For \(\lambda=-\ln(1-\delta)>0\),
+\[
+ \PP(Z>d)\le
+ \exp\{-\lambda d+(1-\delta)d(e^\lambda-1)\}
+ =\exp\{d(\ln(1-\delta)+\delta)\}=e^{-c_\delta d},
+\]
+where the bound uses the product moment generating function and \(1+x\le e^x\). The expected proportion of vertices of degree above \(d\) is at most \(e^{-c_\delta d}\), so by Markov's inequality that proportion is at most \(e^{-c_\delta d/2}\) except with probability at most \(e^{-c_\delta d/2}\).
+
+Count pairs of distinct edges sharing at least two vertices, and Berge cycles of each length \(3\le j<g\). An overlapping pair uses at most \(2(r-1)\) vertices. In a \(j\)-cycle at least \(j\) of the \(jr\) incidence slots repeat a vertex, so at most \(j(r-1)\) vertices occur. For fixed \(j,r\) there are finitely many identification patterns, with \(O_{r,j}(n^{j(r-1)})\) labeled choices. Each requires \(j\) distinct selected edges and hence has probability \(p^j=O_{d,r,j}(n^{-j(r-1)})\). The same calculation with \(j=2\) counts the pairs. The expected total number of configurations is \(O_{d,r,g}(1)\). With probability tending to one the total is at most \(\sqrt n\).
+
+For all large \(n\) the three desired properties have positive joint probability. Delete vertices of degree above \(d\) and one vertex of a defining edge of each forbidden configuration. Take the induced hypergraph, discarding every edge incident to a deleted vertex. Each listed configuration is destroyed and deletion creates none. An independent set in the induced hypergraph was already independent on the same vertex set in the original hypergraph. Thus its independence number is at most \(t\) and its order at least \(n(1-e^{-c_\delta d/2})-\sqrt n\). Consequently \(\chi(\HH)\ge |V(\HH)|/\alpha(\HH)\ge[n(1-e^{-c_\delta d/2})-\sqrt n]/\lceil an\rceil\). Let \(n\) grow, take \(d\) large for the fixed \(\epsilon,\delta\), and then let \(\epsilon\) decrease to zero (equivalently choose successive degree thresholds for \(\epsilon\downarrow0\)). Substitution of \(a\) gives the displayed coefficient. The full-offer play gives the first inequality.
+\end{proof}
+
+For \(s\ge2\), \(s/(s+1)>1/s\). Consequently even an upper coefficient \(s^{-1/s}\) multiplying \((d/\ln d)^{1/s}\) fails for ordinary coloring at every prescribed fixed girth. An exact transversal and its complement give a proper two-coloring. Thus these high-chromatic examples have no exact transversal for large \(d\), and the optimal online bound within the class of Theorem~\ref{thm:trans} remains undetermined.
+
+\subsection{Small games and finite checks}
+An incidence forest with an edge has paint number exactly two. Keep any pair from each edge. A cycle in the resulting ordinary graph would use distinct parent edges and give a cycle in the incidence forest. Root every component of this graph and process each offer from parents to children, painting unless the parent has just taken the color. A vertex can be refused only once. Every retained pair is protected, and one full original edge forces at least two tokens. This includes the loose two-edge path and a three-petal star. For a loose four-cycle of triples, keep the private site in each edge and its following cyclic intersection site. The retained pairs form a matching, giving paint number two.
+
+On the Fano plane, label the sites modulo seven and use the triples \(\{i,i+1,i+3\}\). Keeping each pair \(\{i,i+1\}\) gives a cycle, which is three-paintable by processing each offer in fixed order and skipping a site only when a neighbor has just painted. At most two neighbors can cause a skip. For the reverse inequality, each pair of sites occurs in exactly one triple, as the nonzero differences of \(0,1,3\) occur once each. In a two-coloring one class has at least four sites. Five independent sites are impossible since their ten pairs would need distinct triples. If four sites are independent, their six pairs occupy six distinct triples, each with only one site from the complement. All pairs of the remaining three sites must then occur in the seventh triple, so that triple is monochromatic. This proves the paint number is three.
+
+The accompanying Python program checks the edge-risk inequality on 9,039 rational instances and enumerates six small adaptive star games independently of the tensor argument. It checks the clipped-polynomial identity at and beyond the boundary, counts guarded coupon events, and compares finite tree recursions with direct enumeration. For two two-site petals and two tokens, the extremal probabilities of at least one and at least two distinct witnesses are \(3/4\) and \(1/8\). Further finite calculations test the inequalities on parameter grids. The unbounded-degree statements and the conclusions for every finite order follow from the proofs above.
+
+\section*{Author contributions and use of AI}
+Qian Peng and Peiwei Wu conceived the research program, posed the online hypergraph vertex-paintability problems, directed the proof strategy, and take responsibility for the content of the paper. AI assistants (Codex and Antigravity) contributed to proof exploration, verification scripting, and manuscript drafting.
+
+\begin{thebibliography}{99}
+\bibitem{BK} A. Bernshteyn and A. Kostochka.
+\doi{10.1016/j.ejc.2019.01.011}{DP-colorings of hypergraphs}.
+\emph{European J. Combin.} \textbf{78} (2019), 134--146.
+
+\bibitem{CMlist} J. Cooper and D. Mubayi.
+\doi{10.1002/rsa.20552}{List coloring triangle-free hypergraphs}.
+\emph{Random Structures Algorithms} \textbf{47} (2015), no.~3, 487--519.
+
+\bibitem{CMsparse} J. Cooper and D. Mubayi.
+\doi{10.1137/140995805}{Coloring sparse hypergraphs}.
+\emph{SIAM J. Discrete Math.} \textbf{30} (2016), no.~2, 1165--1180.
+
+\bibitem{Dhawan} A. Dhawan.
+\doi{10.37236/12657}{List colorings of \(k\)-partite \(k\)-graphs}.
+\emph{Electron. J. Combin.} \textbf{32} (2025), no.~2, Paper P2.16.
+Preprint, 2023, \arxiv{2311.03111}.
+
+\bibitem{DMV} A. Dhawan, A. Methuku and M.-Q. Vo.
+List coloring uncrowded hypergraphs at the shattering threshold.
+Preprint, 2026, \arxiv{2606.18048v5}.
+
+\bibitem{DGK} L. Duraj, G. Gutowski and J. Kozik.
+\doi{10.37236/5723}{Chip games and paintability}.
+\emph{Electron. J. Combin.} \textbf{23} (2016), no.~3, Paper P3.3.
+
+\bibitem{FM} A. Frieze and D. Mubayi.
+\doi{10.1016/j.jctb.2013.09.003}{Coloring simple hypergraphs}.
+\emph{J. Combin. Theory Ser. B} \textbf{103} (2013), no.~6, 767--794.
+
+\bibitem{HSV} N. J. A. Harvey, P. Srivastava and J. Vondr\'ak.
+\doi{10.1137/1.9781611975031.102}{Computing the independence polynomial: from the tree threshold down to the roots}.
+In \emph{Proceedings of the Twenty-Ninth Annual ACM--SIAM Symposium on Discrete Algorithms}, SIAM, 2018, 1557--1576.
+
+\bibitem{KKLZ} S.-J. Kim, A. Kostochka, X. Li and X. Zhu.
+\doi{10.1016/j.dam.2020.06.009}{On-line DP-coloring of graphs}.
+\emph{Discrete Appl. Math.} \textbf{285} (2020), 443--453.
+
+\bibitem{LP} L. Li and L. Postle.
+The chromatic number of triangle-free hypergraphs.
+Preprint, 2022, revised 2025, \arxiv{2202.02839v3}.
+
+\bibitem{NV} J. Nie and J. Verstra\"ete.
+\doi{10.1002/rsa.20994}{Randomized greedy algorithm for independent sets in regular uniform hypergraphs with large girth}.
+\emph{Random Structures Algorithms} \textbf{59} (2021), no.~1, 79--95.
+
+\bibitem{PW} Q. Peng and P. Wu.
+Online list coloring of triangle-free, clique-free, and locally sparse graphs.
+Manuscript, 2026.
+
+\bibitem{Schauz} U. Schauz.
+\doi{10.37236/448}{A paintability version of the Combinatorial Nullstellensatz, and list colorings of \(k\)-partite \(k\)-uniform hypergraphs}.
+\emph{Electron. J. Combin.} \textbf{17} (2010), no.~1, Research Paper R176.
+
+\bibitem{SS} A. D. Scott and A. D. Sokal.
+\doi{10.1007/s10955-004-2055-4}{The repulsive lattice gas, the independent-set polynomial, and the Lov\'asz local lemma}.
+\emph{J. Stat. Phys.} \textbf{118} (2005), nos.~5--6, 1151--1261.
+
+\bibitem{Shearer} J. B. Shearer.
+\doi{10.1007/BF02579368}{On a problem of Spencer}.
+\emph{Combinatorica} \textbf{5} (1985), no.~3, 241--245.
+
+\bibitem{YZ} J. Yu and J. Zhang.
+A polynomial criterion for DP-coloring of uncrowded hypergraphs.
+Preprint, 2026, \arxiv{2607.05256v2}.
+\end{thebibliography}
+\end{document}

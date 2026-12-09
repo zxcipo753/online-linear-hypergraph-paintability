@@ -1,0 +1,41 @@
+{
+  "title": "Online vertex paintability of linear and uniform hypergraphs: guarded coupon strategies, nibble stage bounds, and hard-core barriers",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-10",
+  "version": "1.0.0",
+  "creators": [
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485",
+      "affiliations": []
+    },
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669",
+      "affiliations": []
+    }
+  ],
+  "contributors": [
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485",
+      "type": "ContactPerson",
+      "affiliations": []
+    }
+  ],
+  "description": "<p>Let r = s + 1 be fixed. For a linear r-uniform hypergraph of maximum degree d with a vertex set meeting each edge exactly once, the batched correspondence paint number is at most (1 + o(1))(sd/ln d)<sup>1/s</sup>. This includes linear r-partite r-graphs and permits Berge triangles. A tensor-product argument identifies the extremal probability of an adaptive star obstruction with an independent coupon-collection probability. Ordered guards extend the logarithmic bound to partitions with exceptional edges on both sides, including connected triple systems without an exact transversal. For arbitrary codegrees an edge risk gives an upper bound of order d<sup>1/s</sup>.</p><p>For s ≥ 2 the sharp token cost of the stated single-draw hard-core degree certificates on linear hypergraphs of Berge girth at least four is of order d<sup>1/s</sup>(ln d)<sup>1−1/s</sup>. On the 2R-th power of the primal graph, exponential degree risks require at least a constant multiple of d<sup>1/s</sup>R<sup>1−1/s</sup>(ln d)<sup>1−2/s</sup> tokens for 1 ≤ R ≤ ln d. The optimal center marginal of the two-stage procedure on a full triple star is of order d<sup>−1/2</sup>. On the regular hypertree, order ln d parallel stages are necessary and sufficient for the stated nibble to reach density of order (ln d/d)<sup>1/s</sup>. A high-girth construction forces chromatic number at least [((s/(s+1)) − o(1))d/ln d]<sup>1/s</sup>. The logarithmic paintability bound for general linear hypergraphs of fixed rank at least three remains open.</p>",
+  "keywords": [
+    "hypergraph coloring",
+    "online list coloring",
+    "correspondence coloring",
+    "Shearer region",
+    "random greedy independent sets",
+    "05C15",
+    "05C65",
+    "05D40"
+  ],
+  "language": "eng",
+  "access_right": "open",
+  "license": "CC-BY-4.0"
+}

@@ -1,0 +1,104 @@
+{
+  "exact": {
+    "adaptive_stars": [
+      {
+        "loss": "1/2",
+        "petal_size": 1,
+        "petals": 2,
+        "tokens": 2
+      },
+      {
+        "loss": "3/4",
+        "petal_size": 1,
+        "petals": 3,
+        "tokens": 2
+      },
+      {
+        "loss": "2/9",
+        "petal_size": 1,
+        "petals": 3,
+        "tokens": 3
+      },
+      {
+        "loss": "1/8",
+        "petal_size": 2,
+        "petals": 2,
+        "tokens": 2
+      },
+      {
+        "loss": "9/32",
+        "petal_size": 2,
+        "petals": 3,
+        "tokens": 2
+      },
+      {
+        "loss": "1/32",
+        "petal_size": 3,
+        "petals": 2,
+        "tokens": 2
+      }
+    ],
+    "binary_lift_of_K33_incidence_girth": 8,
+    "clipped_shearer_graph_vectors": 1000,
+    "clique_replacement_comparisons": 1456,
+    "connected_guarded_triple_system": {
+      "all_A_charge": 2,
+      "berge_girth": 4,
+      "degree": 12,
+      "earlier_B_partners": 1
+    },
+    "cubic_gadget_has_perfect_matching": false,
+    "edge_budget_comparisons": 9039,
+    "exceptional_matching_comparisons": 1548,
+    "graph_completion_star_petal_counts": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "guarded_two_petal_thresholds_1_2": [
+      "3/4",
+      "1/8"
+    ],
+    "heterogeneous_petal_laws": 128,
+    "paint_numbers": {
+      "Fano plane": 3,
+      "loose path": 2,
+      "loose square": 2,
+      "three-petal star": 2
+    },
+    "priority_three_petal_star_root_probability": "16/35",
+    "residual_extension_comparisons": 7900,
+    "star_optimal_fixed_activity_loss_interval_d6_s2_h4": [
+      "0.08003269",
+      "0.08013270"
+    ],
+    "two_level_tree_root_probability": "3991/8192"
+  },
+  "numerical": {
+    "diagnostics": [
+      "hard-core drift, initial risks, and first-moment signs",
+      "guarded coupon tails and radius inequalities",
+      "parallel increments, schedule masses, and continuous greedy integrals"
+    ],
+    "fixed_activity_grid_d18_h12": [
+      {
+        "activity_probability": 0.85,
+        "loss": 0.0005365193,
+        "s": 2
+      },
+      {
+        "activity_probability": 0.85,
+        "loss": 2.53518e-05,
+        "s": 3
+      }
+    ],
+    "token_bounds_on_test_grid_d24_s2": {
+      "linear": 17,
+      "logarithm": 30,
+      "square root": 24,
+      "two slopes": 24
+    }
+  },
+  "status": "passed"
+}
